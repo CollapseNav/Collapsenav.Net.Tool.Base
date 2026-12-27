@@ -24,6 +24,7 @@
     </ItemGroup>
     <ItemGroup>
         <ProjectReference Include="..\Collapsenav.Net.Tool\Collapsenav.Net.Tool.csproj"/>
+        <ProjectReference Include="..\Collapsenav.Net.Tool.Region\Collapsenav.Net.Tool.Region.csproj"/>
         <None Include="./*.png" CopyToOutputDirectory="Always"/>
         <None Include="./JsonTest.json" CopyToOutputDirectory="Always"/>
         <None Include="./streamtest.txt" CopyToOutputDirectory="Always"/>
