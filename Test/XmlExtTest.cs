@@ -8,7 +8,10 @@ public class XmlExtTest
     public void GetXmlDocumentTest()
     {
         var docs = XmlExt.GetXmlDocuments();
-        Assert.True(docs.Count() == 2);
+        var expected = Directory.GetFiles(AppContext.BaseDirectory, "*.xml")
+            .Select(Path.GetFileNameWithoutExtension).OrderBy(name => name);
+        var loaded = docs.Select(doc => doc.SelectSingleNode("/doc/assembly/name")?.InnerText);
+        Assert.Equal(expected, loaded.OrderBy(name => name));
         var nodes = docs.GetSummaryNodes();
         var node = nodes.FirstOrDefault(item => item.Summary == "xml对应的注释节点");
         Assert.NotNull(node);
@@ -20,7 +23,7 @@ public class XmlExtTest
     {
         var docs = XmlExt.GetXmlDocuments();
         var nodeLists = docs.GetNodeLists(XmlExt.SummaryNodePath);
-        Assert.True(nodeLists.Count() == 2);
+        Assert.Equal(docs.Count(), nodeLists.Count());
     }
 
     [Fact]
